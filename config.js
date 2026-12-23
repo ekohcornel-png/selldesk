@@ -6,8 +6,8 @@ window.SELLDESK_CONFIG = {
   brandName: 'SellDesk',
   // Your WhatsApp number with country code, digits only (e.g. '2348012345678').
   // Vendor signups from landing.html can be sent directly here on Day 1.
-  founderWhatsApp: '2348000000000',
-  supportEmail: 'hello@selldesk.app',
+  founderWhatsApp: '2349066861713',
+  supportEmail: 'ekohcornel@gmail.com',
 
   // Optional: Paste a Formspree or Google Apps Script URL to collect signups automatically by email/sheet.
   // Example: 'https://formspree.io/f/xxxxxxxx'
