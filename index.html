@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SellDesk — Mini-Storefront &amp; WhatsApp Order Manager</title>
+  <meta name="description" content="Turn Instagram, TikTok, and WhatsApp DMs into paid orders with a mobile-first storefront, live inventory, order board, and instant receipts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <button type="button" class="brand" id="brand-home" aria-label="SellDesk home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>SellDesk</strong>
+            <span class="brand-sub">Store &amp; Order Manager</span>
+          </span>
+        </button>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <button type="button" class="nav-btn active" data-view="storefront" id="nav-storefront">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            <span>Storefront</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="orders" id="nav-orders">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+            <span>Orders</span>
+            <span class="nav-badge" id="pending-orders-badge">0</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="products" id="nav-products">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            <span>Products</span>
+          </button>
+          <button type="button" class="nav-btn" data-view="settings" id="nav-settings">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            <span>Settings</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <label class="currency-wrap" aria-label="Display currency">
+            <select id="currency-select" class="currency-select">
+              <option value="NGN">₦ NGN</option>
+              <option value="USD">$ USD</option>
+              <option value="GBP">£ GBP</option>
+              <option value="EUR">€ EUR</option>
+            </select>
+          </label>
+          <button type="button" class="btn-plan-pill" id="header-plan-btn" title="View plans">Free Plan</button>
+          <button type="button" class="bag-btn" id="open-cart-btn" aria-label="Open shopping bag">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+            <span class="bag-label">Bag</span>
+            <span class="bag-count" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== VIEW 1: STOREFRONT ==================== -->
+      <section class="view active" id="view-storefront" aria-label="Public storefront">
+        <div class="store-banner">
+          <div class="store-identity">
+            <div class="store-monogram" id="store-monogram">LA</div>
+            <div class="store-meta">
+              <div class="store-title-row">
+                <h1 id="store-display-name">Lagos Atelier</h1>
+                <span class="verified-chip" title="Verified SellDesk shop">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Verified
+                </span>
+              </div>
+              <p class="store-tagline" id="store-display-tagline">Everyday leather goods, linen essentials &amp; hand-poured home objects. Order in seconds via WhatsApp.</p>
+              <div class="store-details-row">
+                <span id="store-display-location">Lagos, NG · Worldwide shipping</span>
+                <span class="dot-sep" aria-hidden="true">·</span>
+                <span id="store-display-handle">@lagosatelier</span>
+                <span class="dot-sep" aria-hidden="true">·</span>
+                <span id="store-display-hours">Mon–Sat, 9am–7pm</span>
+              </div>
+            </div>
+          </div>
+          <div class="store-banner-actions">
+            <button type="button" class="btn btn-secondary" id="copy-store-link-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy shop link
+            </button>
+            <button type="button" class="btn btn-primary" id="preview-whatsapp-btn">
+              Chat on WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="category-pills" id="store-category-pills" role="tablist" aria-label="Product categories"></div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="store-search" placeholder="Search products..." aria-label="Search products" />
+          </div>
+        </div>
+
+        <div class="product-grid" id="store-product-grid"></div>
+        <div class="empty-state hidden" id="store-empty-state">
+          <h3>No matching items</h3>
+          <p>Try clearing your search or choosing another category.</p>
+          <button type="button" class="btn btn-secondary" id="store-reset-filters">Reset filters</button>
+        </div>
+
+        <footer class="store-footer" id="store-footer-badge">
+          <span id="powered-by-text">Powered by <strong>SellDesk</strong> · Turn DMs into paid orders</span>
+        </footer>
+      </section>
+
+      <!-- ==================== VIEW 2: ORDERS ==================== -->
+      <section class="view" id="view-orders" aria-label="Order management">
+        <div class="page-header">
+          <div>
+            <h2>Orders</h2>
+            <p class="page-subtitle">Track incoming WhatsApp &amp; DM orders, confirm payments, and send receipts.</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-secondary" id="export-csv-btn">Export CSV</button>
+            <button type="button" class="btn btn-primary" id="new-manual-order-btn">+ Log Order</button>
+          </div>
+        </div>
+
+        <div class="kpi-strip" id="orders-kpi-strip">
+          <div class="kpi-item">
+            <span class="kpi-label">Revenue (paid &amp; done)</span>
+            <strong class="kpi-value" id="kpi-revenue">₦0</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">Awaiting Payment</span>
+            <strong class="kpi-value warn" id="kpi-pending">0</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">Ready / Dispatched</span>
+            <strong class="kpi-value" id="kpi-active">0</strong>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-label">Completed Orders</span>
+            <strong class="kpi-value success" id="kpi-completed">0</strong>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="category-pills" id="order-status-tabs" role="tablist" aria-label="Filter orders by status"></div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="order-search" placeholder="Search order ID or customer..." aria-label="Search orders" />
+          </div>
+        </div>
+
+        <div class="orders-list" id="orders-list"></div>
+        <div class="empty-state hidden" id="orders-empty-state">
+          <h3>No orders here yet</h3>
+          <p>Orders placed from your storefront or logged manually will appear right here.</p>
+          <button type="button" class="btn btn-primary" id="orders-go-store">Open storefront</button>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: PRODUCTS ==================== -->
+      <section class="view" id="view-products" aria-label="Product catalog and inventory">
+        <div class="page-header">
+          <div>
+            <h2>Products &amp; Inventory</h2>
+            <p class="page-subtitle">Manage prices, stock counts, and photos. Changes sync instantly to your storefront.</p>
+          </div>
+          <div class="page-actions">
+            <div class="quota-pill" id="product-quota-pill">
+              <span id="product-quota-text">6 / 10 free products</span>
+              <div class="quota-bar"><div class="quota-fill" id="product-quota-fill"></div></div>
+            </div>
+            <button type="button" class="btn btn-primary" id="add-product-btn">+ Add Product</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="category-pills" id="manage-category-pills"></div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="manage-search" placeholder="Search catalog..." aria-label="Search catalog" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="products-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th class="text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state hidden" id="manage-empty-state">
+          <h3>No products found</h3>
+          <p>Add your first product or adjust your filters.</p>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: SETTINGS & PRICING ==================== -->
+      <section class="view" id="view-settings" aria-label="Store settings and pricing plans">
+        <div class="page-header">
+          <div>
+            <h2>Store Settings &amp; Plans</h2>
+            <p class="page-subtitle">Customize your storefront link, payment options, WhatsApp number, and subscription plan.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <form class="panel" id="settings-form">
+            <div class="panel-head">
+              <h3>Shop Profile &amp; Checkout</h3>
+              <span class="slug-preview" id="slug-preview">selldesk.app/lagos-atelier</span>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="set-store-name">Store name</label>
+                <input type="text" id="set-store-name" required maxlength="60" />
+              </div>
+              <div class="field">
+                <label for="set-store-slug">Store link slug</label>
+                <input type="text" id="set-store-slug" required maxlength="40" pattern="[a-z0-9-]+" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="set-tagline">Short tagline</label>
+              <input type="text" id="set-tagline" maxlength="160" />
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="set-whatsapp">WhatsApp number (with country code)</label>
+                <input type="tel" id="set-whatsapp" placeholder="2348012345678" required />
+              </div>
+              <div class="field">
+                <label for="set-handle">Instagram / TikTok handle</label>
+                <input type="text" id="set-handle" placeholder="@yourshop" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="set-location">Location &amp; shipping note</label>
+                <input type="text" id="set-location" placeholder="Lagos, NG · Nationwide delivery" />
+              </div>
+              <div class="field">
+                <label for="set-hours">Opening hours</label>
+                <input type="text" id="set-hours" placeholder="Mon–Sat, 9am–7pm" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="set-base-currency">Base store currency</label>
+                <select id="set-base-currency">
+                  <option value="NGN">₦ Nigerian Naira (NGN)</option>
+                  <option value="USD">$ US Dollar (USD)</option>
+                  <option value="GBP">£ British Pound (GBP)</option>
+                  <option value="EUR">€ Euro (EUR)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="set-delivery-fee">Flat delivery fee (in base currency)</label>
+                <input type="number" id="set-delivery-fee" min="0" step="any" />
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <h4 class="subhead">Payment Details (shown on checkout &amp; receipts)</h4>
+
+            <div class="field">
+              <label for="set-payment-link">Payment link (Paystack, Flutterwave, Stripe, or Lemon Squeezy)</label>
+              <input type="url" id="set-payment-link" placeholder="https://paystack.com/pay/your-store" />
+            </div>
+
+            <div class="field">
+              <label for="set-bank-details">Bank transfer instructions</label>
+              <textarea id="set-bank-details" rows="2" placeholder="Bank name · Account number · Account name"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="save-settings-btn">Save changes</button>
+              <button type="button" class="btn btn-ghost" id="reset-demo-btn">Reset demo data</button>
+            </div>
+          </form>
+
+          <aside class="settings-side">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Share Your Store</h3>
+              </div>
+              <p class="muted-sm">Put this link in your Instagram, TikTok, and WhatsApp Business bio so buyers stop asking "price please?"</p>
+              <div class="share-link-box">
+                <code id="share-url-display">https://selldesk.app/lagos-atelier</code>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-url-settings-btn">Copy</button>
+              </div>
+              <div class="share-buttons">
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-bio-btn">Copy bio snippet</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-broadcast-btn">Copy WhatsApp status text</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Data Backup</h3>
+              </div>
+              <p class="muted-sm">Everything saves locally in your browser. Export anytime or hook up Supabase/Firebase when launching.</p>
+              <div class="share-buttons">
+                <button type="button" class="btn btn-secondary btn-sm" id="export-json-btn">Export JSON backup</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="export-csv-settings-btn">Export orders CSV</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- SaaS Pricing Section -->
+        <div class="pricing-section" id="pricing-section">
+          <div class="pricing-header">
+            <div>
+              <h3>SellDesk Pricing Plans</h3>
+              <p class="muted-sm">Preview how you can charge both Nigerian &amp; global sellers every month.</p>
+            </div>
+            <div class="region-toggle" role="group" aria-label="Billing region">
+              <button type="button" class="region-btn active" data-region="NG" id="region-ng">Nigeria (₦)</button>
+              <button type="button" class="region-btn" data-region="GL" id="region-gl">Global ($)</button>
+            </div>
+          </div>
+
+          <div class="pricing-grid" id="pricing-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button type="button" class="m-nav-btn active" data-view="storefront">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+        <span>Shop</span>
+      </button>
+      <button type="button" class="m-nav-btn" data-view="orders">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        <span>Orders</span>
+        <span class="m-badge" id="m-pending-badge">0</span>
+      </button>
+      <button type="button" class="m-nav-btn" data-view="products">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+        <span>Products</span>
+      </button>
+      <button type="button" class="m-nav-btn" data-view="settings">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== CART / CHECKOUT DRAWER ==================== -->
+  <div class="overlay hidden" id="cart-overlay"></div>
+  <aside class="drawer hidden" id="cart-drawer" aria-label="Shopping bag and checkout">
+    <div class="drawer-header">
+      <h3>Your Bag</h3>
+      <button type="button" class="icon-btn" id="close-cart-btn" aria-label="Close bag">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cart-body">
+      <div id="cart-items-container"></div>
+
+      <form id="checkout-form" class="checkout-form hidden">
+        <div class="divider"></div>
+        <h4>Delivery &amp; Contact</h4>
+        <div class="field">
+          <label for="co-name">Full name</label>
+          <input type="text" id="co-name" placeholder="e.g. Chidi Okafor" required />
+        </div>
+        <div class="field">
+          <label for="co-phone">WhatsApp phone number</label>
+          <input type="tel" id="co-phone" placeholder="e.g. +234 803 000 0000" required />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="co-method">Fulfillment</label>
+            <select id="co-method">
+              <option value="delivery">Home / Office Delivery</option>
+              <option value="pickup">Store Pickup (Free)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="co-payment">Payment method</label>
+            <select id="co-payment">
+              <option value="transfer">Transfer / Payment Link</option>
+              <option value="whatsapp">Confirm on WhatsApp</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" id="co-address-wrap">
+          <label for="co-address">Delivery address &amp; city</label>
+          <input type="text" id="co-address" placeholder="Street, area, city" />
+        </div>
+        <div class="field">
+          <label for="co-note">Note (size, color, gift wrap — optional)</label>
+          <input type="text" id="co-note" placeholder="Optional instructions" />
+        </div>
+
+        <div class="checkout-summary" id="checkout-summary"></div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="place-order-btn">
+          Place Order &amp; Send on WhatsApp
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="product-detail-modal" role="dialog" aria-modal="true">
+    <div class="modal modal-wide">
+      <button type="button" class="modal-close" data-close="product-detail-modal" aria-label="Close">&times;</button>
+      <div id="product-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT PRODUCT MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="product-form-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="product-form-title">Add Product</h3>
+        <button type="button" class="icon-btn" data-close="product-form-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="product-form">
+        <input type="hidden" id="pf-id" />
+        <div class="field">
+          <label for="pf-name">Product name</label>
+          <input type="text" id="pf-name" required maxlength="80" placeholder="e.g. Handwoven Leather Tote" />
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="pf-category">Category</label>
+            <input type="text" id="pf-category" list="category-suggestions" required placeholder="Bags, Apparel, Home..." />
+            <datalist id="category-suggestions">
+              <option value="Bags"></option>
+              <option value="Apparel"></option>
+              <option value="Footwear"></option>
+              <option value="Skincare"></option>
+              <option value="Home"></option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="pf-stock">Stock quantity</label>
+            <input type="number" id="pf-stock" min="0" required value="10" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="pf-price">Price (<span id="pf-currency-label">₦</span>)</label>
+            <input type="number" id="pf-price" min="0" step="any" required placeholder="25000" />
+          </div>
+          <div class="field">
+            <label for="pf-compare">Compare-at price (optional)</label>
+            <input type="number" id="pf-compare" min="0" step="any" placeholder="32000" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="pf-desc">Description</label>
+          <textarea id="pf-desc" rows="3" placeholder="Materials, sizing, care notes, or what's included..."></textarea>
+        </div>
+        <div class="field">
+          <label for="pf-image-url">Image URL (or upload below)</label>
+          <input type="text" id="pf-image-url" placeholder="assets/tote.jpg or https://..." />
+        </div>
+        <div class="field">
+          <label for="pf-image-file">Upload photo</label>
+          <input type="file" id="pf-image-file" accept="image/*" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close="product-form-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="pf-save-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MANUAL ORDER MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="manual-order-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Log DM / Walk-In Order</h3>
+        <button type="button" class="icon-btn" data-close="manual-order-modal" aria-label="Close">&times;</button>
+      </div>
+      <form id="manual-order-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="mo-customer">Customer name</label>
+            <input type="text" id="mo-customer" required placeholder="Customer name" />
+          </div>
+          <div class="field">
+            <label for="mo-phone">WhatsApp number</label>
+            <input type="tel" id="mo-phone" required placeholder="+234 800 000 0000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="mo-product">Product</label>
+            <select id="mo-product" required></select>
+          </div>
+          <div class="field">
+            <label for="mo-qty">Quantity</label>
+            <input type="number" id="mo-qty" min="1" value="1" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="mo-status">Status</label>
+            <select id="mo-status">
+              <option value="new">New (Unpaid)</option>
+              <option value="paid">Paid</option>
+              <option value="dispatched">Dispatched</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mo-method">Fulfillment</label>
+            <select id="mo-method">
+              <option value="delivery">Delivery</option>
+              <option value="pickup">Pickup</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="mo-address">Address / note</label>
+          <input type="text" id="mo-address" placeholder="Optional delivery details" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" data-close="manual-order-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== RECEIPT / ORDER SUCCESS MODAL ==================== -->
+  <div class="modal-backdrop hidden" id="receipt-modal" role="dialog" aria-modal="true">
+    <div class="modal modal-receipt">
+      <div class="modal-head no-print">
+        <h3 id="receipt-modal-title">Order Receipt</h3>
+        <button type="button" class="icon-btn" data-close="receipt-modal" aria-label="Close">&times;</button>
+      </div>
+      <div id="receipt-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
