@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SellDesk — Turn Instagram &amp; WhatsApp DMs Into Paid Orders</title>
+  <meta name="description" content="Create a mobile-first mini-storefront in 5 minutes. Let buyers browse prices, add to bag, and send structured orders straight to your WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --surface: #ffffff;
+      --subtle: #f1ece3;
+      --ink: #181614;
+      --ink-2: #5a554e;
+      --muted: #7c756c;
+      --border: #e4ddd2;
+      --border-strong: #cfc6b8;
+      --primary: #145d47;
+      --primary-hover: #0e4736;
+      --primary-soft: #e6f2ed;
+      --radius: 14px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Fraunces', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    .nav-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(248, 245, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 16px; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center;
+    }
+    .nav-links { display: flex; align-items: center; gap: 24px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta { display: flex; align-items: center; gap: 8px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 17px; border-radius: 9px; font-size: 13.5px; font-weight: 600;
+      border: 1px solid transparent; text-decoration: none; cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-lg { padding: 13px 22px; font-size: 15px; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface); border-color: var(--border); color: var(--ink); }
+    .btn-secondary:hover { background: var(--subtle); border-color: var(--border-strong); }
+
+    /* Hero */
+    .hero { padding: 64px 0 56px; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 44px; align-items: center;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 54px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+    .hero p.lead {
+      margin: 0 0 28px;
+      font-size: 17px;
+      color: var(--ink-2);
+      max-width: 520px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .hero-note { font-size: 13px; color: var(--muted); }
+
+    .hero-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 18px 46px rgba(24, 22, 20, 0.08);
+    }
+    .showcase-top {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .showcase-shop { display: flex; align-items: center; gap: 10px; }
+    .mono {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--primary); color: #fff; font-family: var(--font-display);
+      display: grid; place-items: center; font-weight: 600;
+    }
+    .showcase-shop strong { display: block; font-size: 14px; }
+    .showcase-shop span { font-size: 12px; color: var(--muted); }
+    .live-link {
+      font-size: 12px; font-weight: 600; color: var(--primary); text-decoration: none;
+      background: var(--primary-soft); padding: 5px 10px; border-radius: 999px;
+    }
+    .showcase-products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mini-prod {
+      border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg);
+    }
+    .mini-prod img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+    .mini-prod-info { padding: 8px; }
+    .mini-prod-info strong { display: block; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-prod-info span { font-size: 11.5px; color: var(--primary); font-weight: 700; }
+    .showcase-wa {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      background: var(--primary-soft); color: #103d30;
+      font-size: 12.5px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+
+    /* Sections */
+    .section { padding: 60px 0; border-top: 1px solid var(--border); }
+    .section-head { max-width: 620px; margin-bottom: 34px; }
+    .section-head h2 {
+      margin: 0 0 8px; font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 36px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.15;
+    }
+    .section-head p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
+    }
+    .step-num {
+      font-family: var(--font-display); font-size: 28px; color: var(--primary);
+      line-height: 1; margin-bottom: 12px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 17px; }
+    .step-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feat-card { padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+    .feat-card h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .feat-card p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+    /* Pricing */
+    .pricing-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+    .region-toggle {
+      display: inline-flex; background: var(--subtle); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px;
+    }
+    .region-btn {
+      border: none; background: transparent; padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: var(--ink-2); cursor: pointer;
+    }
+    .region-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .plan-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; display: flex; flex-direction: column; gap: 16px;
+    }
+    .plan-card.featured { border-color: var(--primary); box-shadow: 0 12px 30px rgba(20, 93, 71, 0.1); }
+    .plan-head { display: flex; justify-content: space-between; align-items: center; }
+    .plan-head strong { font-size: 18px; }
+    .plan-tag {
+      font-size: 11.5px; font-weight: 700; color: var(--primary);
+      background: var(--primary-soft); padding: 3px 10px; border-radius: 999px;
+    }
+    .plan-price { font-family: var(--font-display); font-size: 36px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+    .plan-price span { font-family: var(--font-sans); font-size: 14px; color: var(--muted); }
+    .plan-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; font-size: 13.5px; color: var(--ink-2); flex: 1; }
+    .plan-list li::before { content: '✓ '; color: var(--primary); font-weight: 700; }
+
+    /* Signup */
+    .signup-wrap {
+      display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 36px; align-items: start;
+    }
+    .signup-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px; box-shadow: 0 12px 32px rgba(24, 22, 20, 0.06);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .field label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+    .field input, .field select, .field textarea {
+      padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px;
+      background: var(--bg); font-size: 14px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); background: var(--surface); }
+    .perks { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; font-size: 14px; color: var(--ink-2); }
+    .perks li::before { content: '✓ '; color: var(--primary); font-weight: 700; }
+
+    .success-box { text-align: left; }
+    .success-box h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 24px; }
+    .success-box p { margin: 0 0 16px; color: var(--ink-2); font-size: 14px; }
+    .app-preview {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; font-size: 12.5px; white-space: pre-wrap; margin-bottom: 14px;
+    }
+    .hidden { display: none !important; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; max-width: 760px; }
+    details.faq-item {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px;
+    }
+    details.faq-item summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    details.faq-item summary::after { content: '+'; font-size: 18px; color: var(--primary); }
+    details.faq-item[open] summary::after { content: '−'; }
+    details.faq-item p { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 40px; font-size: 13px; color: var(--muted);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .steps-grid, .features-grid, .pricing-grid, .signup-wrap { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding: 40px 0; }
+    }
+    @media (max-width: 520px) {
+      .form-row { grid-template-columns: 1fr; }
+      .showcase-products { grid-template-columns: repeat(3, 1fr); gap: 7px; }
+      .nav-cta .btn-secondary { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-bar">
+    <div class="container nav-inner">
+      <a href="landing.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+        </span>
+        SellDesk
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="index.html" class="btn btn-secondary">Live Demo</a>
+        <a href="#signup" class="btn btn-primary">Create Your Shop</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Turn Instagram &amp; WhatsApp DMs into paid orders.</h1>
+          <p class="lead">
+            Stop replying "DM for price" all day. Give buyers one clean link to browse your catalog, pick quantities, and send you a ready-to-pay order on WhatsApp.
+          </p>
+          <div class="hero-actions">
+            <a href="#signup" class="btn btn-primary btn-lg">Start Free — Apply in 60s</a>
+            <a href="index.html" class="btn btn-secondary btn-lg">Try Interactive Demo</a>
+          </div>
+          <div class="hero-note">Free for your first 10 products · No coding needed · Works in ₦, $, £ &amp; €</div>
+        </div>
+
+        <div class="hero-showcase" aria-label="Demo storefront preview">
+          <div class="showcase-top">
+            <div class="showcase-shop">
+              <div class="mono">LA</div>
+              <div>
+                <strong>Lagos Atelier</strong>
+                <span>@lagosatelier · Ships worldwide</span>
+              </div>
+            </div>
+            <a href="index.html" class="live-link">Open demo →</a>
+          </div>
+          <div class="showcase-products">
+            <div class="mini-prod">
+              <img src="assets/tote.jpg" alt="Cognac leather tote" />
+              <div class="mini-prod-info"><strong>Leather Tote</strong><span>₦68,000</span></div>
+            </div>
+            <div class="mini-prod">
+              <img src="assets/sneakers.jpg" alt="Sand canvas sneakers" />
+              <div class="mini-prod-info"><strong>Canvas Low</strong><span>₦49,500</span></div>
+            </div>
+            <div class="mini-prod">
+              <img src="assets/body-oil.jpg" alt="Botanical body oil" />
+              <div class="mini-prod-info"><strong>Glow Body Oil</strong><span>₦18,000</span></div>
+            </div>
+          </div>
+          <div class="showcase-wa">
+            <span><strong>Order #SD-1043</strong> · 1× Leather Tote · Lekki Ph 1</span>
+            <strong>₦71,500</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>Live in 3 simple steps</h2>
+          <p>Built for Instagram, TikTok, and WhatsApp vendors who want orders organized without paying for a bulky e-commerce site.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">01</div>
+            <h3>Add your products</h3>
+            <p>Upload photos, set prices, and enter stock counts. SellDesk handles currency conversion for local and diaspora buyers.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02</div>
+            <h3>Drop one link in your bio</h3>
+            <p>Share your mobile-friendly storefront link on Instagram, TikTok, WhatsApp Business status, or X replies.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03</div>
+            <h3>Close orders on WhatsApp</h3>
+            <p>Buyers check out with their name, phone, address, and items itemized. Track payment status and send instant receipts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Everything you need — nothing that slows you down</h2>
+          <p>Fast on any phone, even on slow mobile data.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feat-card">
+            <h3>WhatsApp Cart Checkout</h3>
+            <p>Orders arrive pre-formatted with item names, quantities, delivery fee, total, and buyer address.</p>
+          </div>
+          <div class="feat-card">
+            <h3>Live Stock Tracking</h3>
+            <p>Low-stock alerts and automatic "Sold out" badges keep you from overselling popular drops.</p>
+          </div>
+          <div class="feat-card">
+            <h3>Order Status Board</h3>
+            <p>Move orders from New → Paid → Dispatched → Completed with one-tap WhatsApp buyer updates.</p>
+          </div>
+          <div class="feat-card">
+            <h3>Instant Branded Receipts</h3>
+            <p>Show bank transfer details or Paystack/Stripe payment links on every shareable or printable receipt.</p>
+          </div>
+          <div class="feat-card">
+            <h3>Multi-Currency Storefront</h3>
+            <p>Price locally in Naira or Dollars and let international buyers view prices in ₦, $, £, or €.</p>
+          </div>
+          <div class="feat-card">
+            <h3>CSV Sales Exports</h3>
+            <p>Export your full order history anytime for bookkeeping, delivery riders, or tax records.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="pricing-top">
+          <div class="section-head" style="margin-bottom:0">
+            <h2>Simple, honest pricing</h2>
+            <p>Start free and only upgrade when your catalog grows past 10 products.</p>
+          </div>
+          <div class="region-toggle" role="group" aria-label="Billing currency">
+            <button type="button" class="region-btn active" id="reg-ng">Nigeria (₦)</button>
+            <button type="button" class="region-btn" id="reg-gl">Global ($)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid" id="pricing-grid"></div>
+      </div>
+    </section>
+
+    <!-- Vendor Signup -->
+    <section class="section" id="signup">
+      <div class="container signup-wrap">
+        <div>
+          <div class="section-head" style="margin-bottom:14px">
+            <h2>Create your SellDesk shop</h2>
+            <p>During early access, we help new vendors upload their first 10 products and verify their WhatsApp checkout for free.</p>
+          </div>
+          <ul class="perks">
+            <li>Free Starter plan — no card required</li>
+            <li>Ready within 24 hours of onboarding</li>
+            <li>Works with Paystack, Flutterwave, bank transfer, or Stripe</li>
+            <li>Keep 100% of your product sales — zero commission fees</li>
+          </ul>
+        </div>
+
+        <div class="signup-card">
+          <form id="vendor-signup-form">
+            <div class="form-row">
+              <div class="field">
+                <label for="vs-shop">Shop / brand name *</label>
+                <input id="vs-shop" type="text" required placeholder="e.g. Amara Skincare" />
+              </div>
+              <div class="field">
+                <label for="vs-owner">Your full name *</label>
+                <input id="vs-owner" type="text" required placeholder="e.g. Amara Obi" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="vs-wa">WhatsApp number *</label>
+                <input id="vs-wa" type="tel" required placeholder="+234 803 000 0000" />
+              </div>
+              <div class="field">
+                <label for="vs-handle">Instagram / TikTok handle</label>
+                <input id="vs-handle" type="text" placeholder="@amaraskincare" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="vs-email">Email address</label>
+                <input id="vs-email" type="email" placeholder="you@brand.com" />
+              </div>
+              <div class="field">
+                <label for="vs-category">What do you sell? *</label>
+                <select id="vs-category" required>
+                  <option value="Fashion & Apparel">Fashion &amp; Apparel</option>
+                  <option value="Bags & Footwear">Bags &amp; Footwear</option>
+                  <option value="Hair, Wigs & Beauty">Hair, Wigs &amp; Beauty</option>
+                  <option value="Food, Cakes & Drinks">Food, Cakes &amp; Drinks</option>
+                  <option value="Gadgets & Accessories">Gadgets &amp; Accessories</option>
+                  <option value="Home & Lifestyle">Home &amp; Lifestyle</option>
+                  <option value="Digital Products">Digital Products</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="vs-plan">Choose starting plan</label>
+              <select id="vs-plan">
+                <option value="free">Starter — Free (up to 10 products)</option>
+                <option value="pro">Pro — ₦6,000 / $12 per month (unlimited products)</option>
+                <option value="business">Business — ₦15,000 / $29 per month (teams &amp; custom domain)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vs-notes">Anything else? (optional)</label>
+              <textarea id="vs-notes" rows="2" placeholder="Number of products, preferred store link, or questions..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="vs-submit-btn">Request My Storefront</button>
+          </form>
+
+          <div id="signup-success" class="success-box hidden">
+            <h3>Application received</h3>
+            <p id="signup-status-msg">Tap below to send your shop details straight to our onboarding WhatsApp so we can activate your storefront quickly.</p>
+            <div class="app-preview" id="signup-preview"></div>
+            <div style="display:grid;gap:10px">
+              <a id="signup-wa-link" class="btn btn-primary btn-lg btn-block" href="#" target="_blank" rel="noopener">Send Application on WhatsApp</a>
+              <button type="button" class="btn btn-secondary btn-block" id="signup-copy-btn">Copy details</button>
+              <button type="button" class="btn btn-secondary btn-block" id="signup-reset-btn">Submit another shop</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do you charge commission on my sales?</summary>
+            <p>No. You keep 100% of every order placed through your SellDesk link. Buyers pay directly into your bank account, Paystack/Flutterwave link, or Stripe link.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can customers outside Nigeria buy from my shop?</summary>
+            <p>Yes. Buyers can switch displayed prices between Naira (₦), US Dollars ($), British Pounds (£), and Euros (€) right on your storefront.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need a laptop or technical skills?</summary>
+            <p>Not at all. SellDesk is built mobile-first so you can add products, update stock, track orders, and send receipts from your phone.</p>
+          </details>
+          <details class="faq-item">
+            <summary>When do I need to pay for Pro?</summary>
+            <p>Only when you want more than 10 products, want to remove the "Powered by SellDesk" footer badge, or need payment link embeds &amp; CSV exports.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 SellDesk. Built for modern social-commerce sellers.</span>
+      <div class="footer-links">
+        <a href="index.html">Live Demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+    (() => {
+      const cfg = window.SELLDESK_CONFIG || {};
+      const PLANS = [
+        {
+          id: 'free', name: 'Starter', tag: 'Free forever', ng: '₦0', gl: '$0',
+          features: ['Up to 10 products', 'Shareable mobile storefront', 'Cart-to-WhatsApp checkout', 'Order board & basic receipts'],
+        },
+        {
+          id: 'pro', name: 'Pro', tag: 'Most popular', featured: true, ng: '₦6,000', gl: '$12',
+          features: ['Unlimited products & categories', 'Paystack, Flutterwave & Stripe links', 'Remove "Powered by SellDesk" badge', 'CSV sales exports & branded receipts'],
+        },
+        {
+          id: 'business', name: 'Business', tag: 'For teams', ng: '₦15,000', gl: '$29',
+          features: ['Everything in Pro', 'Up to 5 staff accounts', 'Multi-store management', 'Custom domain & priority support'],
+        },
+      ];
+
+      let region = 'NG';
+      const $ = (s) => document.querySelector(s);
+
+      function renderPricing() {
+        $('#reg-ng').classList.toggle('active', region === 'NG');
+        $('#reg-gl').classList.toggle('active', region === 'GL');
+        $('#pricing-grid').innerHTML = PLANS.map((p) => `
+          <div class="plan-card ${p.featured ? 'featured' : ''}">
+            <div class="plan-head">
+              <strong>${p.name}</strong>
+              <span class="plan-tag">${p.tag}</span>
+            </div>
+            <div class="plan-price">${region === 'NG' ? p.ng : p.gl}<span>/mo</span></div>
+            <ul class="plan-list">${p.features.map((f) => `<li>${f}</li>`).join('')}</ul>
+            <button type="button" class="btn ${p.featured ? 'btn-primary' : 'btn-secondary'} btn-block" data-pick-plan="${p.id}">
+              ${p.id === 'free' ? 'Start Free' : `Choose ${p.name}`}
+            </button>
+          </div>
+        `).join('');
+      }
+
+      $('#reg-ng').addEventListener('click', () => { region = 'NG'; renderPricing(); });
+      $('#reg-gl').addEventListener('click', () => { region = 'GL'; renderPricing(); });
+      $('#pricing-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pick-plan]');
+        if (!btn) return;
+        const plan = btn.dataset.pickPlan;
+        const directLink = region === 'NG' ? cfg.paymentLinks?.ng?.[plan] : cfg.paymentLinks?.global?.[plan];
+        if (plan !== 'free' && directLink) {
+          window.open(directLink, '_blank', 'noopener');
+          return;
+        }
+        $('#vs-plan').value = plan;
+        document.getElementById('signup').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => $('#vs-shop').focus(), 350);
+      });
+
+      const form = $('#vendor-signup-form');
+      const successBox = $('#signup-success');
+      let lastSummary = '';
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = $('#vs-submit-btn');
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+
+        const payload = {
+          shop_name: $('#vs-shop').value.trim(),
+          owner_name: $('#vs-owner').value.trim(),
+          whatsapp: $('#vs-wa').value.trim(),
+          social_handle: $('#vs-handle').value.trim(),
+          email: $('#vs-email').value.trim(),
+          category: $('#vs-category').value,
+          plan_interest: $('#vs-plan').value,
+          notes: $('#vs-notes').value.trim(),
+          created_at: new Date().toISOString(),
+        };
+
+        // 1) Save local backup
+        try {
+          const prev = JSON.parse(localStorage.getItem('selldesk_signups') || '[]');
+          prev.unshift(payload);
+          localStorage.setItem('selldesk_signups', JSON.stringify(prev));
+        } catch {}
+
+        let remoteSaved = false;
+
+        // 2) Optional Supabase REST insert (public RLS insert policy)
+        if (cfg.supabaseUrl && cfg.supabaseAnonKey) {
+          try {
+            const res = await fetch(`${cfg.supabaseUrl.replace(/\/$/, '')}/rest/v1/vendor_signups`, {
+              method: 'POST',
+              headers: {
+                apikey: cfg.supabaseAnonKey,
+                Authorization: `Bearer ${cfg.supabaseAnonKey}`,
+                'Content-Type': 'application/json',
+                Prefer: 'return=minimal',
+              },
+              body: JSON.stringify(payload),
+            });
+            if (res.ok) remoteSaved = true;
+          } catch {}
+        }
+
+        // 3) Optional Formspree / Google Apps Script webhook
+        if (cfg.signupEndpoint) {
+          try {
+            const res = await fetch(cfg.signupEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            if (res.ok) remoteSaved = true;
+          } catch {}
+        }
+
+        lastSummary = [
+          `New SellDesk Vendor Application`,
+          `Shop: ${payload.shop_name}`,
+          `Owner: ${payload.owner_name}`,
+          `WhatsApp: ${payload.whatsapp}`,
+          payload.social_handle ? `Handle: ${payload.social_handle}` : null,
+          payload.email ? `Email: ${payload.email}` : null,
+          `Category: ${payload.category}`,
+          `Plan: ${payload.plan_interest.toUpperCase()}`,
+          payload.notes ? `Notes: ${payload.notes}` : null,
+        ].filter(Boolean).join('\n');
+
+        const founderPhone = String(cfg.founderWhatsApp || '').replace(/[^\d]/g, '');
+        $('#signup-preview').textContent = lastSummary;
+        $('#signup-status-msg').textContent = remoteSaved
+          ? 'Your application is saved! Tap below if you want faster onboarding via WhatsApp.'
+          : 'Almost done — tap below to send your shop details straight to our onboarding WhatsApp.';
+        $('#signup-wa-link').href = founderPhone
+          ? `https://wa.me/${founderPhone}?text=${encodeURIComponent(lastSummary)}`
+          : `https://wa.me/?text=${encodeURIComponent(lastSummary)}`;
+
+        form.classList.add('hidden');
+        successBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.textContent = 'Request My Storefront';
+      });
+
+      $('#signup-copy-btn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(lastSummary);
+        $('#signup-copy-btn').textContent = 'Copied!';
+        setTimeout(() => { $('#signup-copy-btn').textContent = 'Copy details'; }, 1800);
+      });
+      $('#signup-reset-btn').addEventListener('click', () => {
+        form.reset();
+        successBox.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+
+      renderPricing();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — SellDesk</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .legal-wrap { max-width: 760px; margin: 40px auto; padding: 0 20px 60px; }
+    .legal-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; }
+    .legal-card h1 { margin-top: 0; font-family: var(--font-display); font-size: 32px; font-weight: 500; }
+    .legal-card h2 { font-size: 17px; margin: 24px 0 8px; }
+    .legal-card p, .legal-card li { color: var(--ink-secondary); font-size: 14.5px; line-height: 1.65; }
+  </style>
+</head>
+<body>
+  <div class="legal-wrap">
+    <p><a href="landing.html" class="btn btn-secondary btn-sm">← Back to SellDesk</a></p>
+    <article class="legal-card">
+      <h1>Terms of Service</h1>
+      <p><strong>Last updated:</strong> December 2026</p>
+      <p>By using SellDesk, you agree to these terms. Please review them carefully before launching your storefront.</p>
+
+      <h2>1. Merchant Responsibility</h2>
+      <p>SellDesk provides software tools only and is not a party to transactions between merchants and buyers. Vendors are solely responsible for product accuracy, lawful inventory, pricing, fulfillment, delivery, refunds, and customer service.</p>
+
+      <h2>2. Prohibited Goods</h2>
+      <p>Vendors may not list illegal items, counterfeit goods, stolen property, hazardous materials, or anything restricted by our payment providers or applicable laws.</p>
+
+      <h2>3. Subscriptions &amp; Billing</h2>
+      <ul>
+        <li>The <strong>Starter</strong> plan is free for up to 10 active products.</li>
+        <li>Paid plans (<strong>Pro</strong> and <strong>Business</strong>) renew monthly until cancelled.</li>
+        <li>You may cancel at any time before your next billing date; paid access continues until the end of the current cycle.</li>
+      </ul>
+
+      <h2>4. Account Suspension &amp; Contact</h2>
+      <p>We may suspend storefronts that violate these terms, engage in fraud, or receive repeated abuse reports. Questions? Contact <span id="contact-email">hello@selldesk.app</span>.</p>
+    </article>
+  </div>
+  <script src="config.js"></script>
+  <script>
+    if (window.SELLDESK_CONFIG?.supportEmail) {
+      document.getElementById('contact-email').textContent = window.SELLDESK_CONFIG.supportEmail;
+    }
+  </script>
+</body>
+</html>
