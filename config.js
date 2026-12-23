@@ -14,8 +14,8 @@ window.SELLDESK_CONFIG = {
   signupEndpoint: '',
 
   // Optional (Phase 2): Supabase public keys for multi-vendor accounts & live database.
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://jksgwbhoxmctqbuopanp.supabase.co/rest/v1/',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imprc2d3YmhveG1jdHFidW9wYW5wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgwMDEyMjEsImV4cCI6MjExMzU3NzIyMX0.jkYKfLjlkrZws2V5DE5sDIFFikzqSVL1QuTMJeKjbYg',
 
   // Optional: Direct Paystack / Lemon Squeezy subscription checkout links.
   paymentLinks: {
